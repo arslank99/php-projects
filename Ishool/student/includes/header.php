@@ -1,4 +1,6 @@
 <?php
+ob_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 include '../database.php';
 if (isset($_GET['filename'])) {
 $filename = $_GET['filename'];
@@ -21,7 +23,7 @@ define('PAGE', $filename);
      <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon_io/apple-touch-icon.png">
      <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon_io/favicon-32x32.png">
      <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon_io/favicon-16x16.png">
-     <link rel="manifest" href="/site.webmanifest">
+     <link rel="manifest" href="../images/favicon_io/site.webmanifest">
      <!-- google fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,18 +52,17 @@ define('PAGE', $filename);
 <div class="row">
 <div class="col-md-3 bg-light position-static d-print-none p-0">
               <?php 
-                 session_start();
+                $stuemail = "";
+                $row = array('stu_img' => '../images/favicon_io/android-chrome-192x192.png');
                 if (isset($_SESSION['is_login'])) {
                    $stuemail = $_SESSION['loginemail'];
-                   }//else {
-                //    header("location: ../index.php");
-                //    }
-                 $select = "SELECT stu_img FROM student WHERE stu_email = '$stuemail'";
-                 $sql = mysqli_query($conn,$select) or die("connection failed");
-                 if(mysqli_num_rows($sql) == 1){
-                    $row = mysqli_fetch_assoc($sql);
-                 }
-                
+                }
+                $stuemail_safe = mysqli_real_escape_string($conn, $stuemail);
+                $select = "SELECT stu_img FROM student WHERE stu_email = '$stuemail_safe'";
+                $sql = mysqli_query($conn,$select) or die("connection failed");
+                if(mysqli_num_rows($sql) == 1){
+                   $row = mysqli_fetch_assoc($sql);
+                }
                 ?>
     <img src="<?php echo $row['stu_img'];?>" alt="hashir" class="img-fluid rounded-circle p-2">
     <nav class="navbar navbar-expand-sm bg-light navbar-dark">
