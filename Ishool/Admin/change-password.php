@@ -1,7 +1,7 @@
 <?php
   include"includes/header.php";
   if(!isset($_SESSION)){
-    session_start();
+    if (session_status() === PHP_SESSION_NONE) { session_start(); }
  }
  if(isset($_SESSION['admin_login'])){
     $_SESSION['admin_login'];
