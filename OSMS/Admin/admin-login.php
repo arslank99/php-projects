@@ -3,8 +3,12 @@ define('TITLE', "Admin Login");
 define('PAGE', 'adminlogin');
 include "../database.php";
 
-session_start();
-if (!isset($_SESSION['is_adminlogin'])) {
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+if (!empty($_SESSION['is_adminlogin'])) {
+    header('Location: dashboard.php');
+    exit;
+}
+if (empty($_SESSION['is_adminlogin'])) {
 
 if (isset($_REQUEST['adminlogin'])) {
 
@@ -15,7 +19,7 @@ $aEmail = mysqli_real_escape_string($conn,trim($_REQUEST['aEmail']));
 $aPassword = mysqli_real_escape_string($conn,trim($_REQUEST['aPassword']));
 $sql = "SELECT adminemail,adminpassword FROM admin_tb WHERE adminemail ='".$aEmail."' AND adminpassword = '".$aPassword."' limit 1";
 $result = mysqli_query($conn,$sql) or die("connection_aborted");
-if ($result == TRUE) {
+if ($result && mysqli_num_rows($result) === 1) {
 $_SESSION['is_adminlogin'] = true;
 $_SESSION['aEmail'] = $aEmail;
 header("location: dashboard.php");

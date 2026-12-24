@@ -1,58 +1,43 @@
 <?php
-include"includes/header.php"; 
-include "../database.php";
 session_start();
-if ($_SESSION['is_adminlogin']) {
- $aEmail = $_SESSION['aEmail'];
-}else {
-  header("location: adminlogin.php");
+if (empty($_SESSION['is_adminlogin'])) {
+    header('Location: admin-login.php');
+    exit;
 }
-?>
-
-<?php
-if (isset($_REQUEST['add'])) {
-	if($_REQUEST['uname'] == "" || $_REQUEST['uemail'] == "" || $_REQUEST['upassword'] == "") {
-		$msg = "<div class='alert alert-warning mt-2'>Please Fill Empty Fields</div>";
-	}else {
-		$uname = $_REQUEST['uname'];
-		$uemail = $_REQUEST['uemail'];
-		$upassword = $_REQUEST['upassword'];
-		$sql = "INSERT INTO `login_tb`(`u_name`, `u_email`, `u_password`) VALUES ('$uname','$uemail','$upassword')";
-		$result = mysqli_query($conn,$sql) or die("connection_aborted");
-		if ($result == TRUE) {
-			$msg = "<div class='alert alert-success mt-2'>Requester Added Successfully</div>";
-		}else {
-			$msg = "<div class='alert alert-danger mt-2'>Requester Failed to Add</div>";
-		}
-	}
+require_once __DIR__ . '/../database.php';
+$msg = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add'])) {
+    $name = trim($_POST['uname'] ?? '');
+    $email = trim($_POST['uemail'] ?? '');
+    $password = $_POST['upassword'] ?? '';
+    if ($name === '' || $email === '' || $password === '') {
+        $msg = '<div class="alert alert-warning mt-3">Please fill in all fields.</div>';
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $msg = '<div class="alert alert-warning mt-3">Please enter a valid email address.</div>';
+    } else {
+        $stmt = mysqli_prepare($conn, 'INSERT INTO login_tb (u_name, u_email, u_password) VALUES (?, ?, ?)');
+        mysqli_stmt_bind_param($stmt, 'sss', $name, $email, $password);
+        if (mysqli_stmt_execute($stmt)) {
+            $msg = '<div class="alert alert-success mt-3">Requester added successfully.</div>';
+        } else {
+            $msg = '<div class="alert alert-danger mt-3">Unable to add requester. The email may already be in use.</div>';
+        }
+        mysqli_stmt_close($stmt);
+    }
 }
+include __DIR__ . '/includes/header.php';
 ?>
-
-
-<div class="col-md-6 bg-secondary text-white m-2">
-<div>
-    <h3 class="text-center mt-2 p-2">Add New Requester</h3>
-</div>
-  <form action="" method="POST" class="p-2">
-     <div class="form-group">
-      <label for=""><strong>Requester Name:</strong></label>
-       <input type="text" class="form-control" name="uname">
-     </div>
-     <div class="form-group">
-      <label for=""><strong>Requester Email :</strong></label>
-       <input type="text" class="form-control" name="uemail">
-     </div>
-     <div class="form-group">
-      <label for=""><strong>Requester Password :</strong></label>
-       <input type="text" class="form-control" name="upassword">
-     </div>
-     <div class="form-group">
-       <input type="submit" class="btn btn-success mr-2" name="add" value="Submit">
-       <a href="requester.php" type="submit" class="btn btn-danger text-white">Close</a>
-     </div>
-     <?php if (isset($msg)) {echo $msg;} ?>
-  </form>
-</div>
-
-
-<?php include"includes/footer.php";?>
+<main class="col-md-10 admin-page">
+  <div class="admin-eyebrow">User management</div><h1 class="h3 mb-1">Add requester</h1>
+  <p class="text-muted mb-4">Create a new requester account.</p>
+  <section class="admin-panel" style="max-width:720px">
+    <form method="post" action="requester-add.php" autocomplete="off">
+      <div class="form-group"><label for="uname">Requester name</label><input id="uname" type="text" class="form-control" name="uname" maxlength="100" required></div>
+      <div class="form-group"><label for="uemail">Email address</label><input id="uemail" type="email" class="form-control" name="uemail" maxlength="100" required></div>
+      <div class="form-group"><label for="upassword">Password</label><input id="upassword" type="password" class="form-control" name="upassword" required></div>
+      <div class="mt-4"><button type="submit" class="btn btn-primary" name="add" value="1"><i class="fas fa-check mr-1"></i> Save requester</button> <a href="requester.php" class="btn btn-light">Cancel</a></div>
+      <?php echo $msg; ?>
+    </form>
+  </section>
+</main>
+<?php include __DIR__ . '/includes/footer.php'; ?>
