@@ -26,9 +26,10 @@ if (isset($_GET['page'])) {
 		<link href="https://fonts.googleapis.com/css2?family=Noto+Serif&family=Open+Sans:wght@300;400;500&family=Raleway:wght@100;200;300;400&family=Ubuntu:wght@300&display=swap" rel="stylesheet">
 		<!-- Custom Css-->
 		<link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="../css/requester-dashboard.css">
 		<title><?php echo TITLE ?></title>
 	</head>
-	<body>
+	<body class="requester-shell">
 
 <!-- Start Navigation-->
 <nav class="navbar navbar-expand-sm bg-danger navbar-dark">
