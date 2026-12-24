@@ -33,7 +33,7 @@
     </div>
     <div class="card-footer d-flex justify-content-between">
       <p class="card-text d-inline">Price: <small><del><?php echo $crow["course_price"];?></del><span><b><?php echo $crow["course_original_price"];?></b></span></small></p>
-      <a href="course-detail.php" class="btn btn-primary ">Enroll</a>
+      <a href="course-detail.php?id=<?php echo $crow['course_id'];?>" class="btn btn-primary ">Enroll</a>
     </div>
   </div>
 </div>

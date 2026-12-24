@@ -1,4 +1,4 @@
-<?php include"header.php"?>
+<?php include"header.php"; $cid = isset($_GET["id"]) ? (int)$_GET["id"] : 0; ?>
 <div class="container-fluid p-0 over">
     <div class="row">
         <div class="col-md-12">
@@ -11,15 +11,14 @@
 <div class="container my-4">
     <div class="row">
     <?php
-    if(isset($_GET["id"])){
-    $cid = $_GET["id"];
+    if($cid > 0){
     $course_select = "SELECT * FROM course_tb WHERE course_id = '$cid'";
     $sql = mysqli_query($conn,$course_select) or die("failed");
     if(mysqli_num_rows($sql) > 0){
     while($crow = mysqli_fetch_assoc($sql)){ 
     ?>
         <div class="col-md-4">
-            <img src="<?php echo $crow["course_img"];?>" alt="" class="card-img-top">
+            <img src="<?php echo str_replace("..",".",$crow["course_img"]);?>" alt="" class="card-img-top">
         </div>
         <div class="col-md-8">
             <div class="card-body">
@@ -63,7 +62,7 @@
              $count++;
             ?>
                 <tr>
-                    <td><?php echo $count++;?></td>
+                    <td><?php echo $count;?></td>
                     <td><?php echo $lesson_row["lesson_name"];?></td>
                 </tr>
             <?php 

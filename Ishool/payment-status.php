@@ -19,7 +19,7 @@
     <div class="row">
         <div class="col-md-3"></div>
         <div class="col-md-1 text-center mt-1">
-        <strong><Label>Order id :</Label> </strong>
+        <strong><label>Order id :</label> </strong>
         </div>
         <div class="col-md-4">
         <form action="" method="POST">

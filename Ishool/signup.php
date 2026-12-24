@@ -2,6 +2,7 @@
 <div class="modal fade" id="RegistrationModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
+      <form action="" method="POST" id="Registerform">
       <div class="modal-header">
         <h5 class="modal-title" id="RegistrationModalLabel">
           Student Registration Form
@@ -10,7 +11,6 @@
        </button>
       </div>
       <div class="modal-body">
-      <form action="" method="POST" id="Registerform">
       <div class="mb-3">
           <strong>
           <i class="fas fa-user"></i>

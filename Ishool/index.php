@@ -14,7 +14,9 @@
         <h1>Welcome To Ischool</h1>
         <h5>Learn and Implement</h5>
         <?php 
-            if (isset($_SESSION['is_login'])) {
+            if (isset($_SESSION['admin_login'])) {
+            echo'<a href="Admin/dashboard.php" class="btn btn-outline-primary mt-1">Admin Dashboard</a>';
+             }elseif (isset($_SESSION['is_login'])) {
             echo'<a href="student/student-profile.php" class="btn btn-outline-primary mt-1">My Profile</a>';
              }else {
                 echo '<a href="" class="btn btn-outline-danger mt-1" data-bs-toggle="modal" data-bs-target="#RegistrationModal">Get Started</a>';

@@ -28,6 +28,7 @@
 <div class="modal fade" id="LoginModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
+      <form action="" method="POST" id="Loginform">
       <div class="modal-header">
         <h5 class="modal-title" id="LoginModalLabel">
          Student Login Form
@@ -35,7 +36,6 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-      <form action="" method="POST" id="Loginform">
         <div class="mb-3">
         <strong>
           <i class="fas fa-envelope"></i>
@@ -72,6 +72,7 @@
 <div class="modal fade" id="AdminLoginModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
+      <form action="" method="POST" id="AdminLoginForm">
       <div class="modal-header">
         <h5 class="modal-title" id="AdminLoginLabel">
         Admin Login Form
@@ -79,7 +80,6 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-      <form action="" method="POST" id="AdminLoginForm">
         <div class="mb-3">
           <strong>
           <i class="fas fa-envelope"></i>
@@ -98,7 +98,7 @@
       <div class="modal-footer">
             <small id="adminstatus"></small>
             <button type="button" class="btn btn-primary" id="AdminBtn">Login</button>
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>';
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
       </form>
     </div>
