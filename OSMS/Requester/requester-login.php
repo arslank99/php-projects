@@ -3,9 +3,13 @@
 
 <?php
 
-session_start();
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
-if (!isset($_SESSION['is_login'])) {
+if (!empty($_SESSION['is_login'])) {
+    header('Location: requester-profile.php');
+    exit;
+}
+if (empty($_SESSION['is_login'])) {
 // session check
 if (isset($_REQUEST['Login'])) {
 //email check code
